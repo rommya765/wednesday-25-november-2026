@@ -131,7 +131,7 @@ d = ImageDraw.Draw(img)
 # ================================================================ top bar
 d.rectangle([0, 0, W, 34], fill=NAVY)
 d.text((18, 9), "T H E   W O R L D   I N   O N E   D A Y", font=font(SANS_B, 14), fill=(255, 255, 255))
-_r = "31 STORIES · 9 REGIONS · EVERY ONE FIRST REPORTED ON WED 25 NOV 2026"
+_r = "39 STORIES · 8 REGIONS · EVERY ONE FIRST REPORTED ON WED 25 NOV 2026"
 f = font(SANS_B, 11)
 d.text((W - 18 - tw(d, _r, f), 11), _r, font=f, fill=(214, 222, 235))
 
@@ -170,8 +170,8 @@ for i, (big, cap, col) in enumerate(STATS):
 d.line([18, 264, W - 18, 264], fill=LIGHT_LINE, width=1)
 
 # ================================================================ region bar
-REG_BAR = [("EUROPE", 7), ("N. AMERICA", 3), ("AFRICA", 6), ("ASIA", 5),
-           ("MID. EAST", 3), ("OCEANIA", 2), ("S. AMERICA", 2), ("WORLD & SPACE", 3)]
+REG_BAR = [("EUROPE", 7), ("N. AMERICA", 5), ("AFRICA", 8), ("ASIA", 6),
+           ("MID. EAST", 3), ("OCEANIA", 3), ("S. AMERICA", 3), ("WORLD & SPACE", 4)]
 x = 18
 total = sum(v for _, v in REG_BAR)
 avail = W - 36
@@ -230,19 +230,19 @@ def art_chart(w, h):
     g = ImageDraw.Draw(t)
     for gy in range(1, 5):
         g.line([10, gy * h / 5, w - 118, gy * h / 5], fill=(44, 50, 66), width=1)
-    pts = [(14, 22), (52, 34), (86, 30), (118, 56), (148, 76), (176, 72), (200, 102)]
+    pts = [(14, 18), (52, 28), (86, 25), (118, 46), (148, 62), (176, 59), (200, 84)]
     g.line(pts, fill=(232, 84, 66), width=3)
     for px, py in pts:
         g.ellipse([px - 3, py - 3, px + 3, py + 3], fill=(232, 84, 66))
     g.rectangle([14, h - 32, 84, h - 8], outline=(120, 140, 170), width=2)
     g.text((30, h - 27), "AI", font=font(SANS_B, 15), fill=(170, 195, 230))
-    rows = [("KOSPI", "-6.2%"), ("SK HYNIX", "-11.1%"), ("SAMSUNG", "-9.9%")]
-    ry = 12
+    rows = [("KOSPI", "-6.2%"), ("SK HYNIX", "-11.1%"), ("SAMSUNG", "-9.9%"), ("TAIEX", "-4.8%")]
+    ry = 8
     for name, val in rows:
         g.text((w - 106, ry), name, font=font(SANS_B, 10), fill=(200, 208, 220))
-        g.text((w - 106, ry + 13), val, font=font(SANS_B, 13), fill=(240, 110, 92))
-        ry += 33
-    g.text((94, h - 26), "KOSPI CLOSE 4,697.51 · TAIEX -4.8%", font=font(SANS_B, 10), fill=(220, 226, 236))
+        g.text((w - 106, ry + 12), val, font=font(SANS_B, 12), fill=(240, 110, 92))
+        ry += 25
+    g.text((92, h - 16), "KOSPI CLOSE 4,697.51", font=font(SANS_B, 9), fill=(220, 226, 236))
     return t
 
 
@@ -295,7 +295,7 @@ HEROES = [
 ]
 
 HX = [18, 350, 682]
-HY, HW, HH, ART_H = 326, 324, 292, 130
+HY, HW, HH, ART_H = 326, 324, 276, 118
 for i, hz in enumerate(HEROES):
     x = HX[i]
     img.paste(hz["art"](HW, ART_H), (x, HY))
@@ -354,7 +354,7 @@ MED = [
          body="Jets hit the port after an evacuation order; Saudi defences destroyed four Houthi drones."),
 ]
 
-MY, MW, MH = 634, 241, 100
+MY, MW, MH = 618, 241, 100
 for idx, m in enumerate(MED):
     col, row = idx % 4, idx // 4
     x = 18 + col * (MW + 8)
@@ -412,7 +412,7 @@ for n, (c, r) in PINS.items():
     d.text((px - tw(d, s, f) / 2 + 0.5, py - 4), s, font=f, fill=(255, 255, 255))
 
 AX = 336
-d.text((AX, BY), "ALSO ON WEDNESDAY — 20 MORE STORIES, NUMBERED AND COLOUR-MATCHED BY REGION", font=font(SANS_B, 10), fill=RED_DARK)
+d.text((AX, BY), "ALSO ON WEDNESDAY — 28 MORE STORIES, NUMBERED AND COLOUR-MATCHED BY REGION", font=font(SANS_B, 10), fill=RED_DARK)
 ALSO = [
     (12, "MID. EAST", "Hormuz: Iran says mines set two tankers ablaze — CLAIM (IRIB)"),
     (13, "MID. EAST", "Gaza City: Israeli strike kills Hamas security chief (Reuters)"),
@@ -424,23 +424,31 @@ ALSO = [
     (19, "EUROPE", "Brussels: EU unveils a \u20ac50bn quantum technology fund (AFP)"),
     (20, "EUROPE", "Paris: surprise Eurostar strike cancels trains (AA)"),
     (21, "EUROPE", "Berlin: Merz warns Russia aims beyond Ukraine (Guardian)"),
-    (22, "N. AMERICA", "Brasilia: US proposes a 10% tariff on Embraer jets (USTR)"),
+    (22, "S. AMERICA", "Brasilia: US proposes a 10% tariff on Embraer jets (USTR)"),
     (23, "S. AMERICA", "Paran\u00e1: El Ni\u00f1o storms and floods kill 6 in Brazil (Xinhua)"),
     (24, "AFRICA", "Khartoum: Sudan rejects Ethiopia's peace offer (Reuters)"),
-    (25, "AFRICA", "Nairobi: 16 Days of Activism on violence opens (UN)"),
+    (25, "AFRICA", "Pretoria: empowerment laws stay despite US pressure (Reuters)"),
     (26, "AFRICA", "Lagos: Nollywood legend Pete Edochie dies at 79 (Channels)"),
     (27, "EUROPE", "The Hague: Dutch climate targets made legally binding (AP)"),
     (28, "AFRICA", "Monrovia: Boakai signs $5.7bn Bea Mountain gold deal (FPA)"),
     (29, "AFRICA", "Benghazi: two Libyan officers die after a drone raid (ISW)"),
     (30, "AFRICA", "Enugu: Nigeria's NDLEA busts an industrial meth lab (Channels)"),
     (31, "GLOBAL", "Geneva: UN Day to End Violence against Women (UN Women)"),
+    (32, "N. AMERICA", "Washington: Trump pardons the Thanksgiving turkeys (AP)"),
+    (33, "N. AMERICA", "New York: Dow +0.3% erases a 1,100-point fall (CNBC)"),
+    (34, "S. ASIA", "Mumbai: Sensex closes +1.8% at 83,938 (BSE)"),
+    (35, "N. AMERICA", "Washington: US Q3 GDP revised up to 4.3% (BEA)"),
+    (36, "OCEANIA", "Canberra: Australia inflation jumps to 4.9% (ABS)"),
+    (37, "AFRICA", "Giza: fuel tanker blaze kills at least 31 (Reuters)"),
+    (38, "AFRICA", "Cape Town: High Court voids Phala Phala report (Daily Maverick)"),
+    (39, "SPACE", "Space: ESA's Hera shows the stadium-sized DART crater (ESA)"),
 ]
 COLW = 334
 for i, (n, region, txt) in enumerate(ALSO):
-    col, row = i // 10, i % 10
+    col, row = i // 14, i % 14
     x = AX + col * COLW
-    y = BY + 16 + row * 11
-    d.rectangle([x, y + 2, x + 4, y + 9], fill=REGIONS[region])
+    y = BY + 16 + row * 9
+    d.rectangle([x, y + 1, x + 4, y + 8], fill=REGIONS[region])
     d.text((x + 8, y), f"{n}", font=font(SANS_B, 9), fill=INK)
     d.text((x + 26, y), txt, font=font(SANS, 8), fill=(52, 54, 60))
 
