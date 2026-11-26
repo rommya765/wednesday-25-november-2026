@@ -187,15 +187,16 @@ for name, v in REG_BAR:
 d.rectangle([18, 296, W - 18, 320], fill=PAPER_DARK)
 f = font(SANS_B, 10)
 d.text((26, 303), "THE DAY IN UTC", font=f, fill=RED_DARK)
-TL = [("00:18", "Shenzhou-24 liftoff"), ("03:56", "Tiangong docking"),
-      ("06:30", "Kospi -6.2% close"), ("13:30", "US GDP +4.3%"),
-      ("15:00", "US tariff plan lands"), ("21:00", "Dow erases 1,100-pt fall")]
+TL = [("00:18", "Shenzhou-24 liftoff"), ("02:21", "Hodeidah struck"),
+      ("03:56", "Tiangong docks"), ("06:30", "Kospi -6.2%"),
+      ("07:30", "Ofgem +26%"), ("13:30", "US GDP +4.3%"),
+      ("21:00", "Dow +0.3%")]
 x = 128
 for t, ev in TL:
     d.text((x, 303), t, font=font(SANS_B, 10), fill=INK)
     x += tw(d, t, font(SANS_B, 10)) + 4
     d.text((x, 303), ev, font=font(SANS, 10), fill=(52, 54, 60))
-    x += tw(d, ev, font(SANS, 10)) + 16
+    x += tw(d, ev, font(SANS, 10)) + 12
 
 # ================================================================ hero art
 def art_ship(w, h):
@@ -327,52 +328,60 @@ MED = [
     dict(n=5, place="Samara, Russia", beat="War", region="EUROPE", tagk="REPORTED",
          art="1,000 KM", artbg=(30, 34, 44), artfg=(240, 180, 90),
          head="Ukrainian drones hit two Volga refineries",
-         body="Syzran and Kuibyshev plants burned after an overnight raid; Putin vowed retaliation."),
+         body="Syzran and Kuibyshev plants burned in an overnight raid; Putin vowed retaliation."),
     dict(n=6, place="United Nations", beat="Rights", region="GLOBAL", tagk="OFFICIAL",
          art="5 / HOUR", artbg=(240, 234, 222), artfg=RED_DARK,
          head="Five women killed an hour by partner or kin",
-         body="UNODC and UN Women count 47,000 intimate-partner and family femicides in 2025."),
+         body="UNODC and UN Women count 47,000 femicides by partner or kin in 2025."),
     dict(n=7, place="London", beat="Energy", region="EUROPE", tagk="OFFICIAL",
          art="\u00a32,166", artbg=(234, 238, 244), artfg=NAVY2,
          head="UK energy bills to jump 26% on war gas shock",
-         body="Ofgem lifts the cap from \u00a31,723 to \u00a32,166 a year from January, hitting 20 million homes."),
+         body="Ofgem lifts the cap to \u00a32,166 a year from January, hitting 20 million homes."),
     dict(n=8, place="Dhaka", beat="Labour", region="S. & SE ASIA", tagk="OFFICIAL",
          art="+36%", artbg=(236, 242, 236), artfg=TEAL,
          head="Garment workers win a 36% pay rise",
-         body="The wage board lifts the minimum from 12,500 to 17,000 taka after protests shut factories."),
-    dict(n=9, place="Bogor, Indonesia", beat="Disaster", region="S. & SE ASIA", tagk="OFFICIAL",
+         body="The wage board lifts the minimum to 17,000 taka after protests shut factories."),
+    dict(n=9, place="Bogor", beat="Disaster", region="S. & SE ASIA", tagk="OFFICIAL",
          art="26 TRAPPED", artbg=(238, 232, 220), artfg=(140, 90, 30),
          head="Rescuers recover 3 bodies in flooded gold mine",
          body="26 wildcat miners remain trapped 100 m down at Pongkor since Monday's flood."),
-    dict(n=10, place="Cartagena, Colombia", beat="Crime", region="S. AMERICA", tagk="OFFICIAL",
+    dict(n=10, place="Cartagena", beat="Crime", region="S. AMERICA", tagk="OFFICIAL",
          art="20 FREED", artbg=(240, 236, 226), artfg=(74, 124, 89),
          head="Supermarket siege ends: 20 hostages freed",
-         body="Forces stormed the \u00c9xito store at dawn after a 17-hour standoff; one gunman killed, no hostage hurt."),
+        body="Forces stormed the \u00c9xito store at dawn after a 17-hour standoff; one gunman killed."),
     dict(n=11, place="Hodeidah, Yemen", beat="War", region="MID. EAST", tagk="CONFIRMED",
          art="4 DOWNED", artbg=(30, 34, 44), artfg=(240, 180, 90),
          head="Coalition strikes Hodeidah; drones downed",
-         body="Jets hit the port after an evacuation order; Saudi defences destroyed four Houthi drones."),
+         body="Jets hit the port after an evacuation order; Saudi defences downed four drones."),
+    dict(n=12, place="Strait of Hormuz", beat="War", region="MID. EAST", tagk="CLAIM",
+         art="2 ABLAZE", artbg=(30, 34, 44), artfg=(240, 180, 90),
+         head="Iran says mines set two tankers ablaze",
+         body="IRGC navy says the ships took an 'unofficial route'; unverified independently."),
+    dict(n=13, place="Gaza City", beat="War", region="MID. EAST", tagk="REPORTED",
+         art="74,746", artbg=(58, 20, 16), artfg=(255, 255, 255),
+         head="Israeli strike kills Hamas security chief",
+         body="The Shati camp strike also killed his wife and two daughters; Gaza toll 74,746."),
 ]
 
-MY, MW, MH = 618, 241, 100
+MY, MW, MH = 618, 191, 100
 for idx, m in enumerate(MED):
-    col, row = idx % 4, idx // 4
+    col, row = idx % 5, idx // 5
     x = 18 + col * (MW + 8)
     y = MY + row * (MH + 10)
-    d.rectangle([x, y, x + MW, y + 34], fill=m["artbg"])
-    d.text((x + 8, y + 7), m["art"], font=font(SERIF_B, 17), fill=m["artfg"])
-    tag(d, x + MW - 76, y + 9, m["tagk"], m["tagk"])
-    num_badge(d, x + 2, y + 40, m["n"], REGIONS[m["region"]], r=9)
-    kicker(d, x + 26, y + 43, m["place"], m["beat"], m["region"])
-    ty = text_block(d, (x + 2, y + 58), m["head"], font(SERIF_B, 13), INK, MW - 4, leading=1.12)
-    text_block(d, (x + 2, ty + 1), m["body"], font(SANS, 9), (52, 54, 60), MW - 4, leading=1.18)
-    if col < 3:
+    d.rectangle([x, y, x + MW, y + 30], fill=m["artbg"])
+    d.text((x + 8, y + 6), m["art"], font=font(SERIF_B, 15), fill=m["artfg"])
+    tag(d, x + MW - 76, y + 7, m["tagk"], m["tagk"])
+    num_badge(d, x + 2, y + 36, m["n"], REGIONS[m["region"]], r=9)
+    kicker(d, x + 26, y + 39, m["place"], m["beat"], m["region"])
+    ty = text_block(d, (x + 2, y + 50), m["head"], font(SERIF_B, 12), INK, MW - 4, leading=1.12)
+    text_block(d, (x + 2, ty + 1), m["body"], font(SANS, 8), (52, 54, 60), MW - 4, leading=1.18)
+    if col < 4:
         d.line([x + MW + 4, y, x + MW + 4, y + MH], fill=LIGHT_LINE, width=1)
 d.line([18, MY + 2 * MH + 16, W - 18, MY + 2 * MH + 16], fill=LIGHT_LINE, width=1)
 
 # ================================================================ bottom: map + also list
 BY = MY + 2 * MH + 26  # 876
-d.text((18, BY), "WHERE IT HAPPENED — PINS 1–11", font=font(SANS_B, 10), fill=RED_DARK)
+d.text((18, BY), "WHERE IT HAPPENED — PINS 1–13", font=font(SANS_B, 10), fill=RED_DARK)
 
 MAP = [
     "                                                                                                    ",
@@ -402,8 +411,9 @@ for r, rowtxt in enumerate(MAP):
     for c, ch in enumerate(rowtxt):
         if ch == "o":
             d.ellipse([MX + c * PITCH, MY0 + r * PITCH, MX + c * PITCH + 2, MY0 + r * PITCH + 2], fill=(178, 172, 156))
-PINS = {1: (24, 5), 2: (84, 5), 3: (78, 5), 4: (94, 15), 5: (62, 4), 6: (47, 5),
-        7: (45, 4), 8: (72, 9), 9: (80, 12), 10: (22, 11), 11: (58, 8)}
+PINS = {1: (24, 5), 2: (84, 5), 3: (78, 5), 4: (94, 15), 5: (62, 4), 6: (40, 7),
+        7: (45, 4), 8: (72, 9), 9: (80, 12), 10: (22, 11), 11: (58, 8),
+        12: (66, 7), 13: (48, 8)}
 for n, (c, r) in PINS.items():
     px, py = MX + c * PITCH, MY0 + r * PITCH
     d.ellipse([px - 6, py - 6, px + 7, py + 7], fill=RED)
@@ -412,10 +422,8 @@ for n, (c, r) in PINS.items():
     d.text((px - tw(d, s, f) / 2 + 0.5, py - 4), s, font=f, fill=(255, 255, 255))
 
 AX = 336
-d.text((AX, BY), "ALSO ON WEDNESDAY — 28 MORE STORIES, NUMBERED AND COLOUR-MATCHED BY REGION", font=font(SANS_B, 10), fill=RED_DARK)
+d.text((AX, BY), "ALSO ON WEDNESDAY — 26 MORE STORIES, NUMBERED AND COLOUR-MATCHED BY REGION", font=font(SANS_B, 10), fill=RED_DARK)
 ALSO = [
-    (12, "MID. EAST", "Hormuz: Iran says mines set two tankers ablaze — CLAIM (IRIB)"),
-    (13, "MID. EAST", "Gaza City: Israeli strike kills Hamas security chief (Reuters)"),
     (14, "E. & SE ASIA", "Tokyo: Japan exports rise 3.2% on chip demand (METI)"),
     (15, "EUROPE", "London: Tube strike halts Circle and Piccadilly lines (TfL)"),
     (16, "N. AMERICA", "Mexico City: inflation slows to 3.1% early Nov (INEGI)"),
@@ -445,7 +453,7 @@ ALSO = [
 ]
 COLW = 334
 for i, (n, region, txt) in enumerate(ALSO):
-    col, row = i // 14, i % 14
+    col, row = i // 13, i % 13
     x = AX + col * COLW
     y = BY + 16 + row * 9
     d.rectangle([x, y + 1, x + 4, y + 8], fill=REGIONS[region])
@@ -458,7 +466,7 @@ d.line([18, FY - 8, W - 18, FY - 8], fill=INK, width=1)
 d.rectangle([18, FY, 120, FY + 15], fill=RED)
 d.text((26, FY + 2), "DATE CHECK", font=font(SANS_B, 10), fill=(255, 255, 255))
 f = font(SANS, 9)
-d.text((128, FY + 2), "Left out as other days' news: Huawei Brooklyn verdict + Nvidia -5.9% slide (Tue 24 Nov) · Not yet: US Thanksgiving (Thu 26 Nov).", font=f, fill=(52, 54, 60))
+d.text((128, FY + 2), "Left out (other days): Huawei Brooklyn verdict · Nvidia slide (Tue 24) · EU sanctions (Mon 23) · Ebola team out of Aluoko (Tue 24) · Not yet: Thanksgiving (Thu 26).", font=f, fill=(52, 54, 60))
 f2 = font(SANS, 8)
 _tail = "Every story happened, or was first reported, on Wednesday 25 November 2026. Sources: Reuters, AP, AFP, BBC, Xinhua, UN Women, UNODC, Ofgem, BEA, UEFA. Original vector art, drawn for this page."
 d.text((18, 1013), _tail, font=f2, fill=GREY)
